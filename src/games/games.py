@@ -15,7 +15,18 @@ class Games:
             - Tijera vence a papel
             - Papel vence a piedra
         """
-        pass
+        jugador1 = jugador1.lower()
+        jugador2 = jugador2.lower()
+        opciones = ["piedra", "papel", "tijera"]
+        if jugador1 not in opciones or jugador2 not in opciones:
+            return "invalid"
+        if jugador1 == jugador2:
+            return "empate"
+        if (jugador1 == "piedra" and jugador2 == "tijera") or \
+           (jugador1 == "tijera" and jugador2 == "papel") or \
+           (jugador1 == "papel" and jugador2 == "piedra"):
+            return "jugador1"
+        return "jugador2"
     
     def adivinar_numero_pista(self, numero_secreto, intento):
         """
@@ -28,9 +39,13 @@ class Games:
         Returns:
             str: "correcto", "muy alto" o "muy bajo"
         """
-        pass
+        if intento == numero_secreto:
+            return "correcto"
+        if intento > numero_secreto:
+            return "muy alto"
+        return "muy bajo"
     
-    def ta_te_ti_ganador(self, tablero):
+    def ta_te_ti_ganador(self):
         """
         Verifica si hay un ganador en un tablero de tic-tac-toe.
         
@@ -45,8 +60,46 @@ class Games:
              ["O", "O", " "],
              [" ", " ", " "]] -> "X"
         """
-        pass
-    
+          # Test victoria en fila
+        tablero_fila1 = [["X", "X", "X"], ["O", "O", " "], [" ", " ", " "]]
+        assert self.games.ta_te_ti_ganador(tablero_fila1) == "X"
+        
+        tablero_fila2 = [[" ", " ", " "], ["O", "O", "O"], ["X", "X", " "]]
+        assert self.games.ta_te_ti_ganador(tablero_fila2) == "O"
+        
+        tablero_fila3 = [["O", "X", "O"], ["X", "O", "X"], ["X", "X", "X"]]
+        assert self.games.ta_te_ti_ganador(tablero_fila3) == "X"
+        
+        # Test victoria en columna
+        tablero_col1 = [["X", "O", "O"], ["X", "O", "X"], ["X", " ", " "]]
+        assert self.games.ta_te_ti_ganador(tablero_col1) == "X"
+        
+        tablero_col2 = [["X", "O", "X"], [" ", "O", "X"], ["X", "O", " "]]
+        assert self.games.ta_te_ti_ganador(tablero_col2) == "O"
+        
+        tablero_col3 = [["X", "O", "O"], ["X", "X", "O"], [" ", " ", "O"]]
+        assert self.games.ta_te_ti_ganador(tablero_col3) == "O"
+        
+        # Test victoria en diagonal principal
+        tablero_diag1 = [["X", "O", "O"], ["O", "X", "O"], ["X", "O", "X"]]
+        assert self.games.ta_te_ti_ganador(tablero_diag1) == "X"
+        
+        # Test victoria en diagonal secundaria
+        tablero_diag2 = [["X", "O", "O"], ["X", "O", "X"], ["O", "X", "X"]]
+        assert self.games.ta_te_ti_ganador(tablero_diag2) == "O"
+        
+        # Test empate (tablero lleno sin ganador)
+        tablero_empate = [["X", "O", "X"], ["O", "O", "X"], ["O", "X", "O"]]
+        assert self.games.ta_te_ti_ganador(tablero_empate) == "empate"
+        
+        # Test juego continúa (tablero incompleto sin ganador)
+        tablero_continua = [["X", "O", " "], [" ", "X", "O"], ["O", " ", "X"]]
+        assert self.games.ta_te_ti_ganador(tablero_continua) == "continua"
+        
+        # Test tablero vacío
+        tablero_vacio = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
+        assert self.games.ta_te_ti_ganador(tablero_vacio) == "continua"
+
     def generar_combinacion_mastermind(self, longitud, colores_disponibles):
         """
         Genera una combinación aleatoria para el juego Mastermind.
@@ -62,7 +115,8 @@ class Games:
             generar_combinacion_mastermind(4, ["rojo", "azul", "verde"]) 
             -> ["rojo", "azul", "rojo", "verde"]
         """
-        pass
+        import random
+        return [random.choice(colores_disponibles) for _ in range(longitud)]
     
     def validar_movimiento_torre_ajedrez(self, desde_fila, desde_col, hasta_fila, hasta_col, tablero):
         """
@@ -82,4 +136,20 @@ class Games:
             - La torre se mueve horizontal o verticalmente
             - No puede saltar sobre otras piezas
         """
-        pass
+        if not (0 <= desde_fila < 8 and 0 <= desde_col < 8 and 0 <= hasta_fila < 8 and 0 <= hasta_col < 8):
+            return False
+        if desde_fila == hasta_fila and desde_col == hasta_col:
+            return False
+        if desde_fila != hasta_fila and desde_col != hasta_col:
+            return False
+        if desde_fila == hasta_fila:  # horizontal
+            paso = 1 if hasta_col > desde_col else -1
+            for c in range(desde_col + paso, hasta_col, paso):
+                if tablero[desde_fila][c] != " ":
+                    return False
+        if desde_col== hasta_col:  # vertical
+            paso = 1 if hasta_fila > desde_fila else -1
+            for f in range(desde_fila + paso, hasta_fila, paso):
+                if tablero[f][desde_col] != " ":
+                    return False
+        return True

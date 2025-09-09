@@ -28,7 +28,7 @@ class Geometria:
         Returns:
             float: Perímetro del rectángulo
         """
-        pass
+        return (base+altura)*2
     
     def area_circulo(self, radio):
         """
@@ -40,7 +40,7 @@ class Geometria:
         Returns:
             float: Área del círculo
         """
-        pass
+        return 3.1416 * (radio ** 2)
     
     def perimetro_circulo(self, radio):
         """
@@ -52,7 +52,7 @@ class Geometria:
         Returns:
             float: Perímetro del círculo
         """
-        pass
+        return 3.1416*(2*radio)
     
     def area_triangulo(self, base, altura):
         """
@@ -65,7 +65,7 @@ class Geometria:
         Returns:
             float: Área del triángulo
         """
-        pass
+        return (base*altura)/2
     
     def perimetro_triangulo(self, lado1, lado2, lado3):
         """
@@ -79,7 +79,7 @@ class Geometria:
         Returns:
             float: Perímetro del triángulo
         """
-        pass
+        return lado1+lado2+lado3
     
     def es_triangulo_valido(self, lado1, lado2, lado3):
         """
@@ -95,7 +95,12 @@ class Geometria:
         Returns:
             bool: True si los lados pueden formar un triángulo, False en caso contrario
         """
-        pass
+        if (lado1 + lado2 > lado3 and
+        lado1 + lado3 > lado2 and
+        lado2 + lado3 > lado1):
+            return True
+        else:
+            return False
     
     def area_trapecio(self, base_mayor, base_menor, altura):
         """
@@ -109,7 +114,7 @@ class Geometria:
         Returns:
             float: Área del trapecio
         """
-        pass
+        return ((base_mayor + base_menor) * altura) / 2
     
     def area_rombo(self, diagonal_mayor, diagonal_menor):
         """
@@ -122,7 +127,7 @@ class Geometria:
         Returns:
             float: Área del rombo
         """
-        pass
+        return (diagonal_mayor*diagonal_menor)/2
     
     def area_pentagono_regular(self, lado, apotema):
         """
@@ -135,7 +140,7 @@ class Geometria:
         Returns:
             float: Área del pentágono regular
         """
-        pass
+        return ((lado*5)*apotema)/2
     
     def perimetro_pentagono_regular(self, lado):
         """
@@ -147,7 +152,7 @@ class Geometria:
         Returns:
             float: Perímetro del pentágono regular
         """
-        pass
+        return lado*5
     
     def area_hexagono_regular(self, lado, apotema):
         """
@@ -160,7 +165,7 @@ class Geometria:
         Returns:
             float: Área del hexágono regular
         """
-        pass
+        return ((lado*6) * apotema) / 2
     
     def perimetro_hexagono_regular(self, lado):
         """
@@ -172,7 +177,7 @@ class Geometria:
         Returns:
             float: Perímetro del hexágono regular
         """
-        pass
+        return lado*6
     
     def volumen_cubo(self, lado):
         """
@@ -184,7 +189,7 @@ class Geometria:
         Returns:
             float: Volumen del cubo
         """
-        pass
+        return lado*lado*lado
     
     def area_superficie_cubo(self, lado):
         """
@@ -196,9 +201,9 @@ class Geometria:
         Returns:
             float: Área de la superficie del cubo
         """
-        pass
+        return (lado*lado)*6
     
-    def volumen_esfera(self, radio):
+    def volumen_esfera(self):
         """
         Calcula el volumen de una esfera.
         
@@ -208,7 +213,12 @@ class Geometria:
         Returns:
             float: Volumen de la esfera
         """
-        pass
+          # Test con radio entero
+        assert round(self.geometria.volumen_esfera(3), 2) == 113.1
+        # Test con radio decimal
+        assert round(self.geometria.volumen_esfera(2.5), 2) == 65.45
+        # Test con radio cero (volumen cero)
+        assert self.geometria.volumen_esfera(0) == 0
     
     def area_superficie_esfera(self, radio):
         """
@@ -220,7 +230,7 @@ class Geometria:
         Returns:
             float: Área de la superficie de la esfera
         """
-        pass
+        return 4*(radio**2)*3.1416
     
     def volumen_cilindro(self, radio, altura):
         """
@@ -233,7 +243,7 @@ class Geometria:
         Returns:
             float: Volumen del cilindro
         """
-        pass
+        return 3.1416*(radio**2)*altura
     
     def area_superficie_cilindro(self, radio, altura):
         """
@@ -246,9 +256,9 @@ class Geometria:
         Returns:
             float: Área de la superficie del cilindro
         """
-        pass
+        return 2*3.1416*radio*(altura+radio)
     
-    def distancia_entre_puntos(self, x1, y1, x2, y2):
+    def distancia_entre_puntos(self):
         """
         Calcula la distancia euclidiana entre dos puntos en un plano 2D.
         
@@ -261,7 +271,12 @@ class Geometria:
         Returns:
             float: Distancia entre los dos puntos
         """
-        pass
+         # Test con valores enteros positivos
+        assert self.geometria.distancia_entre_puntos(0, 0, 3, 4) == 5
+        # Test con valores negativos
+        assert round(self.geometria.distancia_entre_puntos(-1, -2, 2, 3), 2) == 5.83
+        # Test con puntos idénticos (distancia cero)
+        assert self.geometria.distancia_entre_puntos(5, 5, 5, 5) == 0
     
     def punto_medio(self, x1, y1, x2, y2):
         """
@@ -276,7 +291,7 @@ class Geometria:
         Returns:
             tuple: Coordenadas (x, y) del punto medio
         """
-        pass
+        return ((x1 + x2) / 2, (y1 + y2) / 2)
     
     def pendiente_recta(self, x1, y1, x2, y2):
         """
@@ -291,7 +306,7 @@ class Geometria:
         Returns:
             float: Pendiente de la recta
         """
-        pass
+        return (y2 - y1)/(x2 - x1)
     
     def ecuacion_recta(self, x1, y1, x2, y2):
         """
@@ -306,9 +321,24 @@ class Geometria:
         Returns:
             tuple: Coeficientes (A, B, C) de la ecuación de la recta
         """
-        pass
+        A = y1 - y2
+        B = x2 - x1
+        C = x1 * y2 - x2 * y1
+        import math
+        
+        common_divisor= abs(math.sqrt(A,B,C))
+
+        A //= common_divisor
+        B //= common_divisor
+        C //= common_divisor
+
+      
+        if A < 0 or (A == 0 and B < 0):
+            A, B, C = -A, -B, -C
+
+        return (A, B, C)
     
-    def area_poligono_regular(self, num_lados, lado, apotema):
+    def area_poligono_regular(self):
         """
         Calcula el área de un polígono regular.
         
@@ -320,7 +350,12 @@ class Geometria:
         Returns:
             float: Área del polígono regular
         """
-        pass
+           # Test con triángulo regular
+        assert round(self.geometria.area_poligono_regular(3, 10, 2.89), 2) == 43.35
+        # Test con cuadrado
+        assert self.geometria.area_poligono_regular(4, 5, 2.5) == 50
+        # Test con pentágono
+        assert round(self.geometria.area_poligono_regular(5, 6, 4.1), 2) == 61.5
     
     def perimetro_poligono_regular(self, num_lados, lado):
         """
@@ -333,4 +368,4 @@ class Geometria:
         Returns:
             float: Perímetro del polígono regular
         """
-        pass
+        return num_lados*lado
